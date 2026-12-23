@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Authorization callback — AI Content Factory</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>Authorization callback</h1>
+  <div class="card">
+    <p>Copy the authorization code below and pass it to the local tool:</p>
+    <pre id="code">—</pre>
+    <button type="button" id="copy">Copy code</button>
+    <p id="status"><small>If there is an error, the code will be empty.</small></p>
+    <p><small>Never share this code publicly. It is short-lived and single-use.</small></p>
+  </div>
+  <footer><a href="index.html">Home</a></footer>
+</div>
+<script>
+  const params = new URLSearchParams(location.search);
+  const code = params.get("code") || "";
+  const error = params.get("error") || params.get("error_description") || "";
+  document.getElementById("code").textContent = code || "—";
+  if (error) document.getElementById("status").textContent = "Authorization error: " + error;
+  document.getElementById("copy").addEventListener("click", async () => {
+    if (!code) return;
+    try { await navigator.clipboard.writeText(code); document.getElementById("status").textContent = "Copied."; }
+    catch (e) { document.getElementById("status").textContent = "Select and copy the code manually."; }
+  });
+</script>
+</body>
+</html>
